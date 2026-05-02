@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Will you be my wife? 💍 | A special proposal</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts for romantic touch -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #0a0a2a;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* main reel container – vertical scroll snap */
+    .reels-container {
+      height: 100vh;
+      width: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    /* each reel slide */
+    .reel {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      scroll-snap-align: start;
+      background: linear-gradient(145deg, #1a1a3e 0%, #0f0f2a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* background soft romantic video overlay (optional but keeps reel vibe) */
+    .reel video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+      z-index: 1;
+      filter: brightness(0.7) blur(2px);
+    }
+
+    /* main proposal content */
+    .proposal-card {
+      position: relative;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 48px;
+      padding: 32px 28px;
+      max-width: 85%;
+      width: 340px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 192, 203, 0.3);
+      animation: fadeInUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .ring-icon {
+      font-size: 70px;
+      color: #ffb7c5;
+      filter: drop-shadow(0 0 12px #ff6f91);
+      margin-bottom: 16px;
+      animation: ringFloat 2s ease-in-out infinite;
+    }
+
+    .question-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .sub-text {
+      color: #ffdfe5;
+      font-size: 16px;
+      margin-bottom: 36px;
+      letter-spacing: 0.5px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Poppins', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-yes {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.05);
+      background: #ff1e4b;
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-no:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .floating-hearts {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 15;
+      font-size: 24px;
+      color: #ff99aa;
+      pointer-events: none;
+    }
+
+    /* additional reel slides to keep the "instagram" style but with love theme */
+    .love-reel-content {
+      position: relative;
+      z-index: 15;
+      text-align: center;
+      color: white;
+      max-width: 85%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 30px 24px;
+      border-radius: 48px;
+    }
+
+    .love-reel-content h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .memory-text {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .mini-gallery {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .mini-gallery i {
+      font-size: 42px;
+      background: rgba(255,255,240,0.2);
+      padding: 12px;
+      border-radius: 60px;
+    }
+
+    /* action buttons (right side) for reel interactions */
+    .action-buttons {
+      position: absolute;
+      bottom: 100px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      z-index: 25;
+    }
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      cursor: pointer;
+      transition: transform 0.1s;
+      font-size: 12px;
+    }
+    .action-btn i { font-size: 28px; }
+    .action-btn:active { transform: scale(0.92); }
+
+    .info-area {
+      position: absolute;
+      bottom: 24px;
+      left: 16px;
+      right: 70px;
+      z-index: 25;
+      color: white;
+      text-shadow: 0 1px 3px black;
+      pointer-events: none;
+    }
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: pink;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+    }
+    .username { font-weight: 700; font-size: 14px; }
+
+    /* progress bar */
+    .progress-container {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      gap: 4px;
+      z-index: 30;
+    }
+    .progress-segment {
+      flex: 1;
+      height: 2px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 2px;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #ff4d6d;
+      transition: width 0.05s linear;
+    }
+    /* yes response overlay */
+    .response-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      font-family: 'Dancing Script', cursive;
+      animation: fadeIn 0.5s;
+    }
+    .response-overlay h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    .response-overlay p {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+    .close-btn {
+      background: #ff4d6d;
+      padding: 12px 30px;
+      border-radius: 50px;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes ringFloat {
+      0% { transform: translateY(0px);}
+      50% { transform: translateY(-8px);}
+      100% { transform: translateY(0px);}
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .hide-scrollbar { overflow: hidden; }
+    .reels-container::-webkit-scrollbar { display: none; }
+    .reels-container { -ms-overflow-style: none; scrollbar-width: none; }
+    .confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1001;
+    }
+  </style>
+</head>
+<body>
+<div class="reels-container" id="reelsContainer">
+  <!-- REEL 1: The proposal (main question) -->
+  <div class="reel" data-video-idx="0">
+    <video loop muted playsinline preload="auto" class="reel-video">
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+    </video>
+    <div class="progress-container" id="progress0">
+      <div class="progress-segment"><div class="progress-fill"></div></div>
+    </div>
+    <div class="action-buttons">
+      <div class="action-btn like-btn"><i class="far fa-heart"></i><span>15.2K</span></div>
+      <div class="action-btn comment-btn"><i class="far fa-comment"></i><span>Reply</span></div>
+      <div class="action-btn share-btn"><i class="far fa-paper-plane"></i><span>Share</span></div>
+    </div>
+    <div class="info-area">
+      <div class="user-row">
+        <div class="avatar"><i class="fas fa-heart" style="color:#ff4d6d; font-size:20px;"></i></div>
+        <span class="username">your_love_forever</span>
+      </div>
+      <div class="caption" style="font-size:12px;">💖 A moment that changes everything... 💖</div>
+    </div>
+    <!-- The Proposal Card -->
+    <div class="proposal-card">
+      <div class="ring-icon"><i class="fas fa-gem"></i></div>
+      <div class="question-text">Will you be my wife?</div>
+      <div class="sub-text">Every heartbeat leads me to you. Say yes to forever.</div>
+      <div class="buttons">
+        <button class="btn btn-yes" id="yesButton"><i class="fas fa-check-circle"></i> Yes, absolutely!</button>
+        <button class="btn btn-no" id="noButton"><i class="fas fa-heart-broken"></i> No</button>
+      </div>
+      <div class="floating-hearts">
+        <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- REEL 2: Romantic memories -->
+  <div class="reel" data-video-idx="1">
+    <video loop muted playsinline preload="auto" class="reel-video">
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFunflies.mp4" type="video/mp4">
+    </video>
+    <div class="progress-container" id="progress1">
+      <div class="progress-segment"><div class="progress-fill"></div></div>
+    </div>
+    <div class="action-buttons">...</div>
+    <div class="info-area"><div class="user-row"><div class="avatar"><i class="fas fa-camera-retro"></i></div><span class="username">memories_with_you</span></div><div class="caption">Our journey 💑 swipe for more</div></div>
+    <div class="love-reel-content">
+      <h3>✨ Our beautiful story ✨</h3>
+      <div class="mini-gallery">
+        <i class="fas fa-cloud-sun"></i>
+        <i class="fas fa-umbrella-beach"></i>
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-champagne-glasses"></i>
+      </div>
+      <div class="memory-text">From the first laugh to this moment... you’ve been my home. Let’s make it official. 💍</div>
+    </div>
+  </div>
+
+  <!-- REEL 3: Future dreams -->
+  <div class="reel" data-video-idx="2">
+    <video loop muted playsinline preload="auto" class="reel-video">
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+    </video>
+    <div class="progress-container" id="progress2">
+      <div class="progress-segment"><div class="progress-fill"></div></div>
+    </div>
+    <div class="love-reel-content">
+      <h3>🌹 A lifetime begins 🌹</h3>
+      <div class="memory-text">I promise to love you, cherish you, and stand by you through everything. Will you take this journey with me?</div>
+      <div style="margin-top: 20px;"><i class="fas fa-infinity" style="font-size: 40px; color:#ffb7c5;"></i></div>
+    </div>
+  </div>
+</div>
+
+<!-- hidden canvas for confetti -->
+<canvas id="confettiCanvas" class="confetti-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1001;"></canvas>
+
+<script>
+  // ---------- PROPOSAL LOGIC ----------
+  const yesBtn = document.getElementById('yesButton');
+  const noBtn = document.getElementById('noButton');
+  const container = document.getElementById('reelsContainer');
+  let activeOverlay = null;
+  let confettiInterval = null;
+
+  // Confetti effect (simple but beautiful)
+  function startConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let particles = [];
+    const colors = ['#ff4d6d', '#ffb3c6', '#ff99aa', '#ffd6e0', '#ff758f'];
+    
+    for(let i = 0; i < 180; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        size: Math.random() * 6 + 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 8 + 5,
+        speedX: (Math.random() - 0.5) * 4,
+        rotation: Math.random() * 360
+      });
+    }
+    
+    function drawConfetti() {
+      if(!canvas.parentNode) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let stillActive = false;
+      for(let p of particles) {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+        p.x += p.speedX;
+        p.y += p.speedY;
+        if(p.y < canvas.height + 50) stillActive = true;
+        if(p.y > canvas.height + 100) {
+          p.y = -20;
+          p.x = Math.random() * canvas.width;
+        }
+      }
+      if(stillActive) requestAnimationFrame(drawConfetti);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    drawConfetti();
+    // stop after 6 seconds
+    setTimeout(() => {
+      if(ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }, 6000);
+  }
+  
+  function createResponseOverlay(answer, isYes) {
+    if(activeOverlay) activeOverlay.remove();
+    const overlay = document.createElement('div');
+    overlay.className = 'response-overlay';
+    if(isYes) {
+      overlay.innerHTML = `
+        <h1>❤️ YES! ❤️</h1>
+        <p>You just made me the happiest person alive! 💍✨</p>
+        <div style="font-size:50px; margin:20px;">💖💖💖</div>
+        <button class="close-btn" id="closeOverlayBtn">Celebrate with me →</button>
+      `;
+      startConfetti();
+      // Play romantic notification
+      let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      try {
+        // simple beep joy (not required but cute)
+      } catch(e) {}
+    } else {
+      overlay.innerHTML = `
+        <h1>🤍 Take your time 🤍</h1>
+        <p>I'll wait forever for you. Click below to see the question again.</p>
+        <button class="close-btn" id="closeOverlayBtn">Go back to the proposal</button>
+      `;
+    }
+    document.body.appendChild(overlay);
+    activeOverlay = overlay;
+    const closeBtn = document.getElementById('closeOverlayBtn');
+    closeBtn.addEventListener('click', () => {
+      overlay.remove();
+      activeOverlay = null;
+      if(isYes) {
+        alert("💖 I love you! Let's plan our forever together. 💖");
+      } else {
+        // Scroll back to first slide
+        const firstReel = document.querySelector('.reel');
+        if(firstReel) firstReel.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+  
+  yesBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    createResponseOverlay('yes', true);
+    // also trigger floating hearts on all slides (extra)
+    document.querySelectorAll('.floating-hearts').forEach(el => {
+      el.style.animation = 'none';
+      setTimeout(() => el.style.animation = '', 10);
+    });
+  });
+  
+  noBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    createResponseOverlay('no', false);
+  });
+  
+  // ---------- Reels Interactive features (like, comment, share, autoplay / scroll) ----------
+  const reels = document.querySelectorAll('.reel');
+  const videos = document.querySelectorAll('.reel-video');
+  let currentPlaying = null;
+  
+  function updateProgress(videoElem, reelElem) {
+    if(!videoElem || !reelElem) return;
+    const prog = reelElem.querySelector('.progress-fill');
+    if(prog && videoElem.duration) {
+      const percent = (videoElem.currentTime / videoElem.duration) * 100;
+      prog.style.width = percent + '%';
+    }
+  }
+  
+  function playVideo(videoElem) {
+    if(!videoElem) return;
+    videos.forEach(v => { if(v !== videoElem && !v.paused) v.pause(); });
+    if(videoElem.paused) videoElem.play().catch(e => console.log("autoplay block", e));
+    currentPlaying = videoElem;
+  }
+  
+  // Intersection Observer for autoplay
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        const video = entry.target.querySelector('.reel-video');
+        if(video) playVideo(video);
+      } else {
+        const video = entry.target.querySelector('.reel-video');
+        if(video && !video.paused) video.pause();
+      }
+    });
+  }, { threshold: 0.6, root: container });
+  
+  reels.forEach(reel => observer.observe(reel));
+  
+  videos.forEach(vid => {
+    const parentReel = vid.closest('.reel');
+    vid.addEventListener('timeupdate', () => updateProgress(vid, parentReel));
+    vid.addEventListener('ended', () => { vid.currentTime = 0; vid.play(); });
+    vid.addEventListener('click', (e) => {
+      e.stopPropagation();
+      vid.muted = !vid.muted;
+      const hint = document.createElement('div');
+      hint.innerText = vid.muted ? "🔇 Muted" : "🔊 Unmuted";
+      hint.style.position = 'fixed'; hint.style.bottom = '30%'; hint.style.left='50%'; hint.style.transform='translateX(-50%)';
+      hint.style.background='#000000aa'; hint.style.color='white'; hint.style.padding='8px 18px'; hint.style.borderRadius='40px'; hint.style.zIndex='999'; hint.style.fontSize='14px';
+      document.body.appendChild(hint);
+      setTimeout(() => hint.remove(), 800);
+    });
+  });
+  
+  // Like buttons functionality
+  const likeBtns = document.querySelectorAll('.like-btn');
+  likeBtns.forEach(btn => {
+    let liked = false;
+    let countSpan = btn.querySelector('span');
+    let initialCount = parseInt(countSpan.innerText.replace(/[^0-9]/g, '')) || 15200;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const icon = btn.querySelector('i');
+      if(!liked) {
+        icon.classList.remove('far'); icon.classList.add('fas'); icon.style.color = '#ff4d6d';
+        initialCount++;
+        liked = true;
+        icon.classList.add('liked-animation');
+        setTimeout(() => icon.classList.remove('liked-animation'), 300);
+      } else {
+        icon.classList.remove('fas'); icon.classList.add('far'); icon.style.color = 'white';
+        initialCount--;
+        liked = false;
+      }
+      let formatted = initialCount >= 1000 ? (initialCount/1000).toFixed(1)+'K' : initialCount;
+      countSpan.innerText = formatted;
+    });
+  });
+  
+  // comment / share alerts
+  document.querySelectorAll('.comment-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); alert("💌 Leave a sweet message for the couple! #Proposal"); });
+  });
+  document.querySelectorAll('.share-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); alert("✨ Share this special moment with friends ✨"); });
+  });
+  
+  // Ensure first video plays on load
+  setTimeout(() => {
+    const firstVideo = document.querySelector('.reel-video');
+    if(firstVideo) playVideo(firstVideo);
+  }, 300);
+  
+  // Add style for like animation
+  const style = document.createElement('style');
+  style.textContent = `.liked-animation { transform: scale(1.2); transition: transform 0.2s; }`;
+  document.head.appendChild(style);
+  
+  // Also make the "No" button move away playfully? Not needed but adds fun
+  let noBtnMoved = false;
+  noBtn.addEventListener('mouseenter', () => {
+    if(!noBtnMoved) {
+      noBtn.style.transform = 'translateX(10px)';
+      setTimeout(() => { if(noBtn) noBtn.style.transform = ''; }, 200);
+    }
+  });
+  
+  // Floating hearts on first reel
+  setInterval(() => {
+    const heartsDiv = document.querySelector('.floating-hearts');
+    if(heartsDiv && window.getComputedStyle(heartsDiv).opacity !== '0') {
+      heartsDiv.innerHTML = `<i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>`;
+      setTimeout(() => { if(heartsDiv) heartsDiv.innerHTML = `<i class="fas fa-heart" style="color:#ff99aa;"></i> <i class="fas fa-heart" style="color:#ffb7c5;"></i> <i class="fas fa-heart" style="color:#ff758f;"></i>`; }, 300);
+    }
+  }, 1500);
+  
+  // Prevent body scroll when overlay active
+  function disableBodyScroll(disable) {
+    document.body.style.overflow = disable ? 'hidden' : '';
+  }
+  const observerOverlay = new MutationObserver(() => {
+    if(activeOverlay) disableBodyScroll(true);
+    else disableBodyScroll(false);
+  });
+  observerOverlay.observe(document.body, { childList: true, subtree: false });
+  
+  // small fix for progress bar initial
+  window.addEventListener('resize', () => {
+    if(currentPlaying) {
+      const parent = currentPlaying.closest('.reel');
+      if(parent) updateProgress(currentPlaying, parent);
+    }
+  });
+</script>
+</body>
+</html>
